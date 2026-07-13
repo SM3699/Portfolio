@@ -32,7 +32,7 @@ export const metadata: Metadata = {
       },
       {
         url: '/SuRushiLogo.png',
-        type: 'image/svg+xml',
+        type: 'image/png',
       },
     ],
     apple: '/apple-icon.png',
