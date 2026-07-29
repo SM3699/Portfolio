@@ -18,7 +18,7 @@ export const EXPERIENCE = [
     company: 'Codeest Software Technology Pvt Ltd',
     position: 'Full Stack Developer Intern',
     duration: 'July 2025 – Present',
-    location: 'Onsite',
+    location: 'Hybrid',
     project: 'ARS AUTOWORKS',
     description: 'Contributed to the development and maintenance of ARS AutoWorks (Live Enterprise Application).',
     responsibilities: [
@@ -78,7 +78,7 @@ export const PROJECTS = [
     ],
     technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Bootstrap'],
     github: 'https://github.com/SM3699/SuRushi',
-    link: '#',
+    link: 'https://surushi-web.onrender.com',
     image: '/projects/surushi.png',
   },
 ]
