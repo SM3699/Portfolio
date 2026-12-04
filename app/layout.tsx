@@ -1,65 +1,41 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
-import { PORTFOLIO_DATA } from '@/lib/constants'
 import './globals.css'
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-})
-
 export const metadata: Metadata = {
-  title: 'Suraj Sukhadev Mane | Full Stack Developer',
-  description:
-    'Full Stack Developer specializing in Angular, React, ASP.NET Core Web API, Node.js, SQL Server, MongoDB, and Agentic AI. Explore ARS-AUTOWORKS experience, projects, freelance services, and resume.',
-  keywords: [
-    'Suraj Sukhadev Mane',
-    'Suraj Mane',
-    'Software Developer',
-    'Full Stack Developer',
-    'Angular Developer',
-    'React Developer',
-    'ASP.NET Core Web API',
-    'Node.js',
-    'SQL Server',
-    'MYSQL',
-    'MongoDB',
-    'CQRS',
-    'MediatR',
-    'Agentic AI',
-    'Portfolio',
-  ],
-  authors: [{ name: PORTFOLIO_DATA.name }],
-  creator: PORTFOLIO_DATA.name,
+  title: 'Suraj Sukhadev Mane - Full Stack Developer',
+  description: 'Full Stack Developer with expertise in React, Angular, Node.js, and ASP.NET. Explore my projects, skills, and experience.',
+  keywords: ['Full Stack Developer', 'React', 'Angular', 'Node.js', 'ASP.NET', 'Portfolio', 'Engineer'],
+  authors: [{ name: 'Suraj Sukhadev Mane' }],
   openGraph: {
-    title: 'Suraj Sukhadev Mane | Full Stack Developer',
-    description:
-      'Full Stack Developer experienced in Angular, Ionic, React, Node.js, ASP.NET Core Web API, SQL Server, and Agentic AI workflows.',
+    title: 'Suraj Sukhadev Mane - Full Stack Developer',
+    description: 'Full Stack Developer with expertise in React, Angular, Node.js, and ASP.NET.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Suraj Sukhadev Mane | Full Stack Developer',
-    description:
-      'Full Stack Developer experienced in Angular, Ionic, React, Node.js, ASP.NET Core Web API, and SQL Server, MYSQL.',
+    title: 'Suraj Sukhadev Mane - Full Stack Developer',
+    description: 'Full Stack Developer with expertise in React, Angular, Node.js, and ASP.NET.',
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  generator: 'Suraj Mane',
   icons: {
-    icon: [{ url: '/SuRushiLogo.png', type: 'image/png' }],
-    apple: '/SuRushiLogo.png',
+    icon: [
+      {
+        url: '/icon-light-32x32.png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/icon-dark-32x32.png',
+        media: '(prefers-color-scheme: dark)',
+      },
+      {
+        url: '/SuRushiLogo.png',
+        type: 'image/png',
+      },
+    ],
+    apple: '/apple-icon.png',
   },
 }
 
@@ -67,32 +43,11 @@ export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#090d16' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
   ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-}
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: PORTFOLIO_DATA.name,
-  jobTitle: PORTFOLIO_DATA.title,
-  email: `mailto:${PORTFOLIO_DATA.email}`,
-  telephone: PORTFOLIO_DATA.phone,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Vashi, Sangli',
-    addressRegion: 'Maharashtra',
-    postalCode: '415401',
-    addressCountry: 'IN',
-  },
-  sameAs: [PORTFOLIO_DATA.github, PORTFOLIO_DATA.linkedin],
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'D Y Patil Agriculture & Technical University, Talsande, Kolhapur',
-  },
 }
 
 export default function RootLayout({
@@ -101,16 +56,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <body className="antialiased bg-background text-foreground">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           {children}
           {process.env.NODE_ENV === 'production' && <Analytics />}

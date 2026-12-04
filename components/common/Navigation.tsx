@@ -2,137 +2,87 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Moon, Sun, Menu, X } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { NAV_ITEMS, PORTFOLIO_DATA } from '@/lib/constants'
+import { NAV_ITEMS } from '@/lib/constants'
 
 export function Navigation() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
     setMounted(true)
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24)
+      setIsScrolled(window.scrollY > 50)
     }
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false)
-    }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('keydown', handleKeyDown)
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('keydown', handleKeyDown)
-    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const isDark = resolvedTheme === 'dark'
+  if (!mounted) return null
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+    <motion.nav
+      initial={{ y: -100 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.5 }}
+      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-background/85 backdrop-blur-md border-b border-border/60 shadow-sm'
-          : 'bg-background/40 backdrop-blur-sm border-b border-transparent'
+          ? 'bg-background/80 backdrop-blur-md border-b border-border/40 shadow-lg'
+          : 'bg-transparent'
       }`}
     >
-      <nav
-        aria-label="Primary Navigation"
-        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand */}
-          <Link
-            href="/"
-            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
+          {/* Logo */}
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-mono text-sm font-bold shadow-sm transition-transform group-hover:scale-105">
-              SM
-            </span>
-            <span className="text-base sm:text-lg font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
-              {PORTFOLIO_DATA.shortName}
-            </span>
-          </Link>
+            <Link href="/" className="text-xl font-bold bg-gradient-to-r from-primary to-cyan-500 bg-clip-text text-transparent">
+              Suraj Mane
+            </Link>
+          </motion.div>
 
-          {/* Desktop Nav Items */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-7">
+          {/* Nav Items */}
+          <div className="hidden md:flex items-center gap-8">
             {NAV_ITEMS.map((item) => (
-              <Link
+              <motion.div
                 key={item.label}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors relative py-1 group"
+                whileHover={{ y: -2 }}
+                whileTap={{ y: 0 }}
               >
-                {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-200 rounded-full" />
-              </Link>
+                <Link
+                  href={item.href}
+                  className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors relative group"
+                >
+                  {item.label}
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
+                </Link>
+              </motion.div>
             ))}
           </div>
 
-          {/* Actions: Theme Toggle + Mobile Menu Button */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setTheme(isDark ? 'light' : 'dark')}
-              className="inline-flex items-center justify-center h-9 w-9 rounded-lg border border-border/70 bg-card hover:bg-muted text-foreground transition-colors cursor-pointer"
-              aria-label={mounted ? `Switch to ${isDark ? 'light' : 'dark'} mode` : 'Toggle theme'}
-              title={mounted ? `Switch to ${isDark ? 'light' : 'dark'} mode` : 'Toggle theme'}
-            >
-              {mounted ? (
-                isDark ? (
-                  <Sun className="w-4 h-4 text-amber-400" />
-                ) : (
-                  <Moon className="w-4 h-4 text-slate-700" />
-                )
-              ) : (
-                <span className="w-4 h-4" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-border/70 bg-card hover:bg-muted text-foreground transition-colors cursor-pointer"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Navigation Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden border-b border-border bg-background/95 backdrop-blur-md overflow-hidden"
+          {/* Theme Toggle */}
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            className="p-2 rounded-lg bg-primary/10 hover:bg-primary/20 transition-colors"
+            aria-label="Toggle theme"
           >
-            <div className="px-4 py-4 space-y-1">
-              {NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+            {theme === 'dark' ? (
+              <Sun className="w-5 h-5 text-yellow-500" />
+            ) : (
+              <Moon className="w-5 h-5 text-slate-700" />
+            )}
+          </motion.button>
+        </div>
+      </div>
+    </motion.nav>
   )
 }
